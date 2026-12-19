@@ -1,0 +1,34 @@
+[user]
+	email = ademcanozden@gmail.com
+	name = Can Özden
+[init]
+	defaultBranch = main
+
+[core]
+	pager = less -R
+	editor = vim
+
+[interactive]
+    diffFilter = delta --color-only
+
+[delta]
+    navigate = true
+
+[merge]
+    conflictstyle = diff3
+
+[diff]
+    colorMoved = default
+
+
+[credential "https://github.com"]
+	helper = 
+	helper = !/opt/homebrew/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper =
+	helper = !/opt/homebrew/bin/gh auth git-credential
+
+# Machine-specific settings, not in the repo. On the work Mac it sets the
+# work [user] email, which then applies to every repo there.
+[include]
+	path = ~/.gitconfig.local

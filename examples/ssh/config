@@ -1,0 +1,59 @@
+# Starting ~/.ssh/config. install.sh copies this into place only if
+# ~/.ssh/config doesn't exist yet. It's a copy, not a link, so real
+# servers you add stay on that Mac and never land in the repo.
+#
+# Everything below is a placeholder: replace hosts, users and key names.
+# Then connect with: ssh <Host alias>, e.g. ssh example-server
+
+# --- GitHub ------------------------------------------------------------
+
+# Default GitHub account
+Host github.com
+  HostName github.com
+  User git
+  IdentityFile ~/.ssh/id_ed25519
+
+# Second GitHub account on the same Mac. Clone with the alias:
+#   git clone git@github-personal:USER/REPO.git
+# Host github-personal
+#   HostName github.com
+#   User git
+#   IdentityFile ~/.ssh/id_ed25519_personal
+
+# --- Servers -----------------------------------------------------------
+
+# Plain server with a key
+# Host example-server
+#   HostName 203.0.113.10
+#   User ubuntu
+#   IdentityFile ~/.ssh/example-server-key
+
+# AWS EC2 with a downloaded .pem key (chmod 600 the .pem first)
+# Host example-ec2
+#   HostName ec2-203-0-113-20.eu-central-1.compute.amazonaws.com
+#   User ec2-user
+#   IdentityFile ~/.ssh/example-ec2.pem
+
+# Private server reached through a bastion / jump host
+# Host example-bastion
+#   HostName bastion.example.com
+#   User me
+# Host example-internal
+#   HostName 10.0.1.25
+#   User me
+#   ProxyJump example-bastion
+
+# Port forward: makes a remote database reachable on localhost:5433
+# Host example-db-tunnel
+#   HostName db-host.example.com
+#   User me
+#   LocalForward 5433 localhost:5432
+
+# --- Defaults for every host (keep this last) --------------------------
+
+Host *
+  # Store key passphrases in the macOS keychain
+  AddKeysToAgent yes
+  UseKeychain yes
+  # Keep idle connections from dropping
+  ServerAliveInterval 60

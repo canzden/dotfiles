@@ -1,0 +1,36 @@
+# Personal Mac only. Not for the work machine.
+# Install: brew bundle --file=Brewfile.personal
+
+tap "gromgit/fuse"
+tap "macos-fuse-t/cask"
+
+# CLI
+brew "exiftool"
+brew "ffmpeg"
+brew "gnutls"
+brew "node@24"
+brew "postgresql@17"
+brew "speech"
+brew "tailscale"
+brew "telnet"
+brew "unbound"
+brew "yt-dlp"
+brew "zstd"
+
+# Apps
+cask "activitywatch"
+cask "background-music"
+cask "chatgpt"
+cask "cloudflare-warp"
+cask "cryptomator"
+cask "fuse-t"
+cask "macos-fuse-t/cask/fuse-t-sshfs"
+cask "google-drive"
+cask "iptvnator"
+cask "tailscale-app"
+cask "tor-browser"
+cask "transmission"
+
+# Global packages
+npm "@mariozechner/pi-coding-agent"
+uv "mlx-whisper"

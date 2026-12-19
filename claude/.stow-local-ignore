@@ -1,0 +1,3 @@
+# Replaces Stow's default ignore list, which would skip the skills'
+# README and LICENSE files.
+\.DS_Store
